@@ -100,3 +100,25 @@ restore tags after editing or converting a set of FLAC files.
 
 Alias: `tags`
 
+
+## cd-show.sh
+
+Change to the folder of a show in `~/flac`, given its date. Asks which
+folder to use if there are multiple versions of the show:
+
+    cd-show.sh 2001-06-21
+
+This script must be sourced to be able to change the current folder, so
+it needs an alias:
+
+    alias cd-show.sh='source /path/to/cd-show.sh'
+
+## archive-show.sh
+
+Move a show folder into its year folder in `~/flac`:
+
+    archive-show.sh ny2001-06-21.rotterdam.dm.flac16
+
+This moves the folder into `~/flac/ny2001.flac16/`. The script fails if
+the year folder can't be determined or doesn't exist, or if it already
+contains the show.
